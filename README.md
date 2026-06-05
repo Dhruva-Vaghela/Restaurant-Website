@@ -1,66 +1,119 @@
-This repository contains the source code for a modern, responsive website for a restaurant, focused on providing an "Exquisite Dining Experience."
+# Bella Vista Restaurant Website
 
-Table of Contents
-About
-Features
-Project Structure
-Technologies Used
-Installation
-Usage
-Contributing
-License
-Contact
-About
-This project is a sophisticated web application designed to serve as the online presence for a restaurant. It aims to offer users a seamless and delightful experience, from exploring the menu to making reservations. The "Exquisite Dining Experience" is central to the site's design philosophy, evident in its aesthetic and user flow.
+A modern Next.js restaurant website with Tailwind CSS, interactive menu and reservation pages, a shopping cart flow, theme toggling, and reusable UI components.
 
-Features
-Based on the visible files and HTML structure, the website includes:
+## Overview
 
-Hero Section: A prominent introductory section with a captivating title and subtitle, inviting users to "Savor the finest cuisine."
-Navigation to Key Pages: Direct links to the #menu section and a dedicated reservations.html page.
-Featured Menu Section: A dedicated area to highlight key dishes or categories (#featured-section).
-Modern & Responsive Design: Optimized for viewing on desktops, tablets, and mobile devices, ensuring a consistent user experience.
-Clear Separation of Concerns: Organized HTML, CSS, and JavaScript files for maintainability.
-Styling: Utilizes a modern CSS framework for efficient and consistent styling.
-JavaScript Interactivity: (js/script.js for dynamic features).
-Project Structure
-The project follows a well-organized structure, typical for modern web development:
+This project is built as a responsive restaurant experience focused on a premium dining brand called **Bella Vista**. It combines a Next.js frontend with Tailwind CSS styling, a custom component library, and client-side interactivity for reservations, menu browsing, cart management, and account sections.
 
-.
-├── app/                      # Application specific files (could contain assets or structured content)
-│   ├── components/           # Reusable UI components or partials (if using a templating system)
-│   ├── hooks/                # Potentially for custom JavaScript utilities/logic
-│   ├── lib/                  # Utility functions or helper libraries
-│   └── public/               # Static assets (images, fonts, etc.) that are publicly accessible
-├── styles/                   # Global styles or main CSS files
-│   └── styles.css
-├── .gitignore                # Specifies intentionally untracked files
-├── components.json           # Potentially configuration for UI components or a build system
-├── index.html                # Main entry point for the website homepage
-├── next.config.js            # **Note:** Configuration for Next.js, indicating potential future plans or specific build/asset handling with Next.js.
-├── package.json              # Project dependencies and scripts
-├── pnpm-lock.yaml            # Lock file for pnpm package manager
-├── postcss.config.js         # Configuration for PostCSS (often used with Tailwind CSS)
-├── reservations.html         # Dedicated page for reservations
-├── js/                       # Directory for JavaScript files
-│   └── script.js
-├── tailwind.config.ts        # Configuration for Tailwind CSS (confirms Tailwind usage)
-└── tsconfig.json             # **Note:** TypeScript configuration, suggesting JavaScript files might be written in TypeScript or type-checked.
-Technologies Used
-Based on the file names and structure, this project leverages a modern web stack:
+## Key Features
 
-Markup:
-HTML5: The standard markup language for creating web pages (index.html, reservations.html).
-Styling:
-Tailwind CSS: (Confirmed by tailwind.config.ts) A utility-first CSS framework for rapidly building custom designs.
-PostCSS: (Confirmed by postcss.config.js) A tool for transforming CSS with JavaScript plugins, commonly used with Tailwind CSS.
-CSS3: For custom styling (styles.css).
-Scripting:
-JavaScript: For client-side interactivity (js/script.js).
-TypeScript: (Confirmed by tsconfig.json) A superset of JavaScript that adds static typing. While direct React usage isn't confirmed for the visible HTML, TypeScript is used for development, which is a modern best practice.
-Build Tools/Configuration:
-Next.js Configuration (next.config.js): While the core pages might be static HTML, the presence of this file suggests that Next.js might be used for static site generation, API routes, or other development features, or it's part of a larger project where some parts are static and others are Next.js driven.
-Package Management:
-PNPM: (Confirmed by pnpm-lock.yaml) A fast, disk-space efficient package manager.
-Version Control:
-Git
+- Landing page with hero section, featured menu items, about section, and newsletter sign-up
+- Interactive menu page with category filtering, dietary filters, search, and sorting
+- Reservation flow with date/time selection and contact form
+- Shopping cart state using `CartProvider` and a slide-out cart UI
+- Checkout flow with order summary, delivery/pickup options, and form validation
+- Theme toggle support using `next-themes`
+- Reusable UI components built with a Tailwind/Radix-inspired design system
+- Placeholder/product pages and account/profile UI for future extension
+
+## Technologies
+
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- PostCSS
+- next-themes
+- Radix UI primitives (via custom UI wrappers)
+- Lucide icons
+- Sonner toast notifications
+- class-variance-authority, clsx
+- Zod (present in dependencies)
+
+## Project Structure
+
+- `app/`
+  - `layout.tsx` – root layout with `ThemeProvider`, `CartProvider`, `Navbar`, and `Footer`
+  - `page.tsx` – homepage composition
+  - `menu/page.tsx` – interactive menu browsing
+  - `reservations/page.tsx` – reservation booking page
+  - `products/page.tsx` – products listing page
+  - `checkout/page.tsx` – checkout/order flow
+  - `profile/page.tsx` – account/profile dashboard
+- `components/`
+  - `Navbar.tsx`, `Footer.tsx`, `Hero.tsx`, `FeaturedItems.tsx`, `AboutSection.tsx`, `Newsletter.tsx`
+  - `CartProvider.tsx` – cart state management
+  - `theme-provider.tsx` – theme context wrapper
+  - `CartSlideout.tsx`, `AuthModal.tsx`, `MenuItemCard.tsx`, `ProductCard.tsx`, etc.
+  - `ui/` – shared UI components and primitives used across the site
+- `hooks/`
+  - `use-mobile.tsx`, `use-toast.ts` – custom hooks for mobile detection and toast notifications
+- `lib/`
+  - `utils.ts` – utility helpers
+- `styles/`
+  - `globals.css` – global styling
+- `public/` – static assets and placeholder image references
+- `next.config.mjs` – Next.js configuration
+- `package.json` – dependencies and scripts
+- `tailwind.config.ts` – Tailwind configuration
+- `tsconfig.json` – TypeScript configuration
+
+## Routes
+
+- `/` – Homepage
+- `/menu` – Menu browsing interface
+- `/reservations` – Reservation form
+- `/products` – Products listing
+- `/checkout` – Checkout flow
+- `/profile` – User account/dashboard
+- Dynamic routes under `/products/[id]` and `/menu/[id]` are present for item detail pages
+
+## Installation
+
+```bash
+cd RestaurantWebsite
+pnpm install
+```
+
+## Running Locally
+
+```bash
+pnpm dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+## Build
+
+```bash
+pnpm build
+```
+
+> Note: `next.config.mjs` is configured to ignore ESLint and TypeScript build errors during production builds.
+
+## Development Notes
+
+- Several pages currently use hard-coded placeholder data for menu items, products, and user/order data.
+- The home page and reservation page are the most restaurant-focused views, while product and profile pages include reusable ecommerce-style UI patterns.
+- `CartProvider` manages cart state globally and is used by the navbar cart indicator, slide-out cart, and checkout page.
+- Theme support is provided by `next-themes` and toggled via `ThemeToggle`.
+
+## Recommended Enhancements
+
+- Replace placeholder images and data with real restaurant menu content
+- Add backend/integration for reservations, orders, and user authentication
+- Implement proper product/menu item detail pages and server-side data fetching
+- Connect the checkout flow with real payment processing
+
+## Scripts
+
+- `pnpm dev` – Start development server
+- `pnpm build` – Build production artifacts
+- `pnpm start` – Start Next.js production server
+- `pnpm lint` – Run linting
+
+## License
+
+This repository does not include a license file. Add one if you plan to publish or share this project publicly.
+
