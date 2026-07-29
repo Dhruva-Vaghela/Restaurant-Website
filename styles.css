@@ -204,7 +204,7 @@ body {
   inset: 0;
   /* background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1)); */
   /* background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="%23f1f5f9"/></svg>'); */
-  background-image: url("https://png.pngtree.com/background/20210710/original/pngtree-gourmet-japanese-restaurant-sushi-creative-simple-business-poster-design-picture-image_1016307.jpg");
+  background-image: url("RestaurantWebsite/images/sushi.png");
   background-size: cover;
   background-position: center;
   opacity: 1;
